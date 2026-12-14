@@ -14,6 +14,8 @@ struct is_const<const T> {
 
 template <typename T>
 struct is_class {
+	//int C::* существует только у классов, поэтому классу достается перегрузка с char,
+	//остальному остается ellipsis с long, а sizeof это различает
 	template <typename C>
 	static char test(int C::*);
 	template <typename C>
